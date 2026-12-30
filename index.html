@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punjabi Story Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="workspace">
+    <aside id="left">
+      <section id="upper">
+        <nav class="tabs" aria-label="Character workspace">
+          <button data-mode="characters" class="selected">Characters</button>
+          <button data-mode="relationships">Relationships</button>
+        </nav>
+        <div id="viewport">
+          <canvas id="surface"></canvas>
+          <div id="empty"></div>
+          <button id="add" aria-label="Add character"><span>+</span><small>Add character</small></button>
+          <div class="tools">
+            <button id="minus" aria-label="Zoom out">−</button>
+            <span id="zoom">100%</span>
+            <button id="plus" aria-label="Zoom in">+</button>
+            <button id="fit" aria-label="Fit canvas">⌖</button>
+          </div>
+        </div>
+      </section>
+      <div class="divider horizontal" data-side="upper" role="separator" aria-label="Resize upper panel" aria-orientation="horizontal" tabindex="0"></div>
+      <section id="lower"></section>
+    </aside>
+    <div class="divider" data-side="left" role="separator" aria-label="Resize left panel" aria-orientation="vertical" tabindex="0"></div>
+    <section id="middle"></section>
+    <div class="divider" data-side="right" role="separator" aria-label="Resize right panel" aria-orientation="vertical" tabindex="0"></div>
+    <aside id="right"></aside>
+  </main>
+  <dialog id="editor">
+    <form id="profile">
+      <header><div id="avatar">+</div><div><strong>New character</strong><small>Character profile</small></div><button type="button" id="close" aria-label="Close">×</button></header>
+      <div class="fields">
+        <details open>
+          <summary>Identity</summary>
+          <label>Character name *<input name="name" required placeholder="Enter character name"></label>
+          <div class="pair">
+            <label>Age<input name="age" type="number" min="0" placeholder="Enter age"></label>
+            <label>Gender<select name="gender"><option value="">Select gender</option></select></label>
+          </div>
+          <label id="customRow" hidden>Custom gender<input name="custom"></label>
+          <label>Occupation<input name="occupation" placeholder="Teacher, student, business owner..."></label>
+          <label>Character color</label><div id="palette"></div>
+        </details>
+        <div id="sections"></div>
+      </div>
+      <footer><small>* Required field</small><button type="button" id="cancel">Cancel</button><button id="create" type="submit" disabled>Create character</button></footer>
+    </form>
+  </dialog>
+  <script src="interactions.js"></script>
+</body>
+</html>
